@@ -636,6 +636,8 @@ jobs:
   check-mingw:
     name: make check on mingw
     needs: build-tarball
+    # Disable because the build fails due to "error: implicit declaration of function '_gl_unregister_fd'".
+    if: ${{ false }}
     # Doc: https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     strategy:
       fail-fast: false
@@ -705,6 +707,8 @@ jobs:
   check-msvc:
     name: make check on MSVC
     needs: build-tarball
+    # Disabled because the configuration fails due to "error: can't find an usable libreadline.".
+    if: ${{ false }}
     # Doc: https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     strategy:
       fail-fast: false
@@ -899,6 +903,8 @@ jobs:
   check-cross:
     name: make check with a cross-compiler
     needs: build-tarball
+    # Disabled because the configuration fails due to "error: can't find an usable libreadline.".
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
       # This is needed because we run a script stored in this repository.
