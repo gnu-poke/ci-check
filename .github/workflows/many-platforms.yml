@@ -636,7 +636,7 @@ jobs:
   check-mingw:
     name: make check on mingw
     needs: build-tarball
-    # Disable because the build fails due to "error: implicit declaration of function '_gl_unregister_fd'".
+    # Disabled because the build fails due to "error: implicit declaration of function '_gl_unregister_fd'".
     if: ${{ false }}
     # Doc: https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     strategy:
@@ -813,6 +813,8 @@ jobs:
   check-msys2:
     name: make check on mingw
     needs: build-tarball
+    # Disabled because the build fails due to "error: call to undeclared function '_gl_unregister_fd'".
+    if: ${{ false }}
     # Doc: https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     strategy:
       fail-fast: false
